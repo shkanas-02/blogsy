@@ -29,3 +29,25 @@ export const createPost = async (req, res) => {
 
 
 }
+
+export const getAllPost = async (req, res) => {
+
+    const {page, limit} = req.validated.query
+
+    const skip = (page-1)*limit
+
+    const [posts , totalposts] = await Promise.all([
+        Post.find()
+            .limit(limit)
+            .skip(skip)
+            .populate("author", "name")
+            .lean(),
+
+        Post.countDocuments()
+    ])
+
+
+    res.json({posts,totalposts})
+
+
+}
