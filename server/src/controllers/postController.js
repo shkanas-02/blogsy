@@ -1,4 +1,6 @@
 
+import { success } from "zod"
+import AppError from "../errorHandler/appError.js"
 import Post from "../models/Post.js"
 
 
@@ -49,5 +51,22 @@ export const getAllPost = async (req, res) => {
 
     res.json({posts,totalposts})
 
+}
+
+
+export const getPostById = async(req,res)=>{
+
+    const postId = req.validated.params.id
+
+    const post = await Post.findById(postId).populate("author","name").lean()
+
+    if(!post){
+        throw new AppError("Post not found",404)
+    }
+
+    res.status(200).json({
+        success:true,
+        post
+    })
 
 }

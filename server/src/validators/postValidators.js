@@ -34,3 +34,10 @@ export const listPostQuerySchema = z.object({
         .coerce.number().int().min(1).max(10).default(5)
 
 })
+
+
+export const postIdParamsSchema = z.object({
+    id:z
+    .string()
+    .regex(/^[0-9a-fA-F]{24}$/, "Invalid post id")
+})
